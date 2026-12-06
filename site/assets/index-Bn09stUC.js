@@ -5,7 +5,7 @@
         <span class="mark">86</span>
         <div>
           <strong>Orders console</strong>
-          <span>served by BusyBox httpd inside v86</span>
+          <span>served by BusyBox httpd inside c2w</span>
         </div>
       </div>
       <div class="chips">
@@ -17,11 +17,11 @@
     <main>
       <section class="hero">
         <div>
-          <div class="eyebrow">32-BIT LINUX VM</div>
+          <div class="eyebrow">WASI LINUX CONTAINER</div>
           <h1>这个页面来自<br />浏览器里的虚拟机。</h1>
           <p>
-            v86 模拟了一台 x86 PC，BusyBox <code>httpd</code> 在 guest 的
-            <code>:8000</code> 上提供这份 Vite 构建产物。宿主页面通过 v86 的
+            container2wasm 把 Alpine 容器编译成 WASI，BusyBox <code>httpd</code> 在 guest 的
+            <code>:8000</code> 上提供这份 Vite 构建产物。c2w-net 通过 WebSocket 把请求送进容器。
             TCP bridge 把请求送进 VM。
           </p>
         </div>
@@ -93,8 +93,8 @@
       </section>
 
       <footer class="foot">
-        <span>fetch('./data.json') → BusyBox httpd :8000 → v86 TCP bridge</span>
-        <span>no server outside the tab</span>
+        <span>fetch('./data.json') → BusyBox httpd :8000 → c2w-net WS</span>
+        <span>guest :80 mapped from host :8000</span>
       </footer>
     </main>
   </div>

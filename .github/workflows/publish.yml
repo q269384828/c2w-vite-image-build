@@ -1,0 +1,30 @@
+name: publish-c2w-asset
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download artifact from the image build run
+        uses: actions/download-artifact@v4
+        with:
+          name: c2w-site-wasm
+          path: dist
+          run-id: 47647703920
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view demo-v1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create demo-v1 --repo "$GITHUB_REPOSITORY" \
+              --title "c2w demo image" \
+              --notes "Prebuilt Alpine + BusyBox httpd image for the browser demo."
+          gh release upload demo-v1 dist/out.wasm --repo "$GITHUB_REPOSITORY" --clobber
